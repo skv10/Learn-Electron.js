@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Exercise 05: File system</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="files.css" />
+</head>
+<body>
+  <h1>05 · File system &amp; app.getPath()</h1>
+  <p class="sub">Notes stored in <code>userData/notes</code>. <b>Drop a .txt/.md file</b> anywhere on this window to import it. <b>Drag a note</b> from the list to your desktop to export it.</p>
+
+  <div class="layout">
+    <div class="card">
+      <h2>Notes</h2>
+      <ul id="notes" class="plain"></ul>
+      <div class="row mt">
+        <input id="new-name" placeholder="new-note.md" />
+        <button id="create">Create</button>
+      </div>
+      <div class="row mt">
+        <button id="open-folder" class="secondary">Open notes folder</button>
+        <button id="attack" class="danger">Try ../ attack</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 id="editing">No note selected</h2>
+      <textarea id="editor" rows="14" disabled></textarea>
+      <div class="row mt">
+        <button id="save" disabled>💾 Save (atomic)</button>
+        <button id="reveal" class="secondary" disabled>Show in Explorer</button>
+        <button id="delete" class="danger" disabled>Move to Recycle Bin</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>app.getPath() on this machine</h2>
+    <table id="paths"></table>
+  </div>
+
+  <div class="card">
+    <h2>Log</h2>
+    <pre id="out" class="out"></pre>
+  </div>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>Drop to import into notes</div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

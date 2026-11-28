@@ -1,0 +1,29 @@
+{
+  "name": "phase-3-desktop-features",
+  "version": "1.0.0",
+  "description": "Phase 3 practical exercises: menus, tray, dialogs, windows, files, storage, OS integration, printing, offline",
+  "private": true,
+  "main": "01-menus/main.js",
+  "scripts": {
+    "menus": "electron 01-menus/main.js",
+    "tray": "electron 02-tray-notifications/main.js",
+    "dialogs": "electron 03-dialogs/main.js",
+    "windows": "electron 04-windows/main.js",
+    "files": "electron 05-file-system/main.js",
+    "storage": "electron 06-storage/main.js",
+    "os": "electron 07-os-integration/main.js",
+    "print": "electron 08-print-pdf/main.js",
+    "offline": "electron 09-offline/main.js",
+    "checkpoint": "cd 10-checkpoint-angular && npm start",
+    "checkpoint:prod": "cd 10-checkpoint-angular && npm run prod",
+    "rebuild:native": "electron-rebuild -f -w better-sqlite3"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "^45.5.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "electron-store": "^12.0.0"
+  }
+}

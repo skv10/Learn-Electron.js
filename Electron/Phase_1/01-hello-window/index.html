@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Content Security Policy: only load scripts/styles from our own files.
+       Every Electron page should have one (explained in exercise 04). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Hello Electron</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <h1>👋 Hello from Electron</h1>
+  <p class="sub">This page is plain HTML rendered by Chromium inside a native window.</p>
+
+  <div class="card">
+    <h2>What just happened?</h2>
+    <ol>
+      <li><code>electron 01-hello-window/main.js</code> started the <b>main process</b> (Node.js).</li>
+      <li>Main waited for <code>app.whenReady()</code>.</li>
+      <li>Main created a <code>BrowserWindow</code>, which started a <b>renderer process</b> (Chromium).</li>
+      <li>The renderer loaded this <code>index.html</code>.</li>
+    </ol>
+    <p class="muted">Look at the terminal to see the lifecycle logs in order.</p>
+  </div>
+
+  <div class="card">
+    <h2>Try these</h2>
+    <ul>
+      <li>Resize the window. The main process logs every resize.</li>
+      <li>Press <code>Ctrl+Shift+I</code> to open DevTools, which works just like in Chrome.</li>
+      <li>Press <code>Ctrl+R</code> to reload the page (the main process keeps running).</li>
+      <li>Close the window and watch the quit events in the terminal.</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Child</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="child.css" />
+</head>
+<body>
+  <!-- Only shown for 'frameless' and 'overlay' windows (see child.js) -->
+  <header id="titlebar" class="titlebar" hidden>
+    <span id="title" class="title">Window</span>
+    <span class="grow"></span>
+    <!-- Frameless only: our OWN buttons. The overlay window gets native ones. -->
+    <span id="controls" class="controls" hidden>
+      <button data-action="top" title="Always on top">📌</button>
+      <button data-action="minimize" title="Minimise">─</button>
+      <button data-action="maximize" title="Maximise" id="max-btn">□</button>
+      <button data-action="close" title="Close" class="close">✕</button>
+    </span>
+  </header>
+
+  <main class="content">
+    <h1 id="heading">Window</h1>
+    <p id="explain" class="sub"></p>
+
+    <div class="card">
+      <h2>Windows</h2>
+      <ul id="list" class="plain"></ul>
+    </div>
+    <div class="card">
+      <div class="row">
+        <select id="target"></select>
+        <input id="msg" value="Hi!" />
+        <button id="send">Send</button>
+      </div>
+    </div>
+    <pre id="out" class="out"></pre>
+  </main>
+
+  <script src="../shared/ui.js"></script>
+  <script src="shared-windows.js"></script>
+  <script src="child.js"></script>
+</body>
+</html>

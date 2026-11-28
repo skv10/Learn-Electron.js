@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Process Model</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <h1 id="title">Window ?</h1>
+  <p class="sub">Each window is its own <b>renderer process</b>. Compare the PID with the other window.</p>
+
+  <div class="card">
+    <h2>Info exposed by the preload (window.processInfo)</h2>
+    <table id="info"></table>
+  </div>
+
+  <div class="card">
+    <h2>What can this page access?</h2>
+    <table id="checks"></table>
+    <p class="muted">The page is a normal web page. Node.js features are only reachable through what the preload exposes.</p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

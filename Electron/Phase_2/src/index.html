@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    CSP (Phase 1, rule 7), adjusted for Angular:
+    - style-src 'unsafe-inline': Angular inserts <style> tags for component styles.
+    - connect-src ws://localhost:4200: the dev server's live-reload socket (ng serve only).
+    No 'unsafe-inline' or 'unsafe-eval' for scripts: Angular's AOT build doesn't need them.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://localhost:4200">
+  <title>Angular in Electron</title>
+  <!--
+    Gotcha #2: baseHref. "/" is right for ng serve and for websites.
+    The production build overrides it to "" (see angular.json), because
+    under file:// "/" means the root of the C: drive.
+    Why "" and not "./"? See README, gotcha #2.
+  -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

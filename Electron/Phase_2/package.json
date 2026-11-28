@@ -1,0 +1,49 @@
+{
+  "name": "phase-2-angular-electron",
+  "version": "0.0.0",
+  "description": "Phase 2 practical: an Angular app running inside Electron (dev + production)",
+  "private": true,
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "ng": "ng",
+    "web": "ng serve --open",
+    "electron:compile": "tsc -p electron/tsconfig.json",
+    "start": "npm run electron:compile && concurrently -k -n NG,ELECTRON -c blue,magenta \"ng serve\" \"wait-on http-get://localhost:4200 && electron . --dev\"",
+    "build": "ng build && npm run electron:compile",
+    "prod": "npm run build && electron .",
+    "prod:protocol": "ng build --configuration production,pathrouting && npm run electron:compile && electron . --protocol",
+    "break:basehref": "ng build --base-href / && npm run electron:compile && electron .",
+    "break:hashreload": "ng build --base-href ./ && npm run electron:compile && electron .",
+    "break:routing": "ng build --configuration production,pathrouting --base-href ./ && npm run electron:compile && electron ."
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.16.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
+    "electron": "^45.5.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "wait-on": "^9.5.1"
+  },
+  "allowScripts": {
+    "electron@45.5.0": true,
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
+  },
+  "packageManager": "npm@11.19.0"
+}

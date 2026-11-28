@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Exercise 01: Menus</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="menus.css" />
+</head>
+<body>
+  <h1>01 · Menus</h1>
+  <p class="sub">Use the <b>menu bar</b> at the top of this window, and <b>right-click</b> the text and the list items.</p>
+
+  <div class="layout">
+    <aside id="sidebar" class="card">
+      <h2>Items <span class="muted">(right-click one)</span></h2>
+      <ul id="items" class="plain"></ul>
+      <p class="muted">Toggle me with <b>View → Show Sidebar</b> or <kbd>Ctrl+B</kbd>.</p>
+    </aside>
+
+    <main>
+      <div class="card">
+        <h2>Document</h2>
+        <p class="muted">
+          Type something: <b>File → Save</b> becomes enabled (<kbd>Ctrl+S</kbd>).
+          Right-click the text for cut/copy/paste and spelling suggestions (try typing <i>helo wrold</i>).
+        </p>
+        <textarea id="doc" rows="6" spellcheck="true" placeholder="Type here…"></textarea>
+        <div class="row">
+          <input id="recent-name" placeholder="file name, e.g. report.pdf" />
+          <button id="add-recent" class="secondary">Add to File → Open Recent</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>What the menu sent</h2>
+        <pre id="out" class="out"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

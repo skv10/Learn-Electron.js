@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>IPC Patterns</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <h1>🔁 IPC Patterns</h1>
+  <p class="sub">Every button calls <code>window.api.*</code> (from preload.js), which talks to main.js. Watch the terminal too.</p>
+
+  <h2>Pattern 1: invoke / handle (renderer → main → reply)</h2>
+  <div class="card">
+    <div class="row">
+      <input id="a" type="number" value="7" /> + <input id="b" type="number" value="5" />
+      <button id="btn-add">Add in main process</button>
+      <button id="btn-add-bad" class="secondary">Send bad input</button>
+    </div>
+    <pre class="out" id="out-add"></pre>
+  </div>
+  <div class="card">
+    <div class="row"><button id="btn-info">Get app info</button></div>
+    <pre class="out" id="out-info"></pre>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input id="ms" type="number" value="1500" step="500" /> ms
+      <button id="btn-slow">Run slow task</button>
+      <span class="muted">(try 5000 to see an error come back)</span>
+    </div>
+    <pre class="out" id="out-slow"></pre>
+  </div>
+
+  <h2>Pattern 2: send / on (renderer → main, no reply)</h2>
+  <div class="card">
+    <div class="row">
+      <input id="msg" value="Hello main process!" />
+      <button id="btn-log">Log in terminal</button>
+      <button id="btn-title" class="secondary">Set window title</button>
+    </div>
+    <p class="muted">Nothing comes back. Check the terminal and the title bar.</p>
+  </div>
+
+  <h2>Pattern 3: main → renderer (push)</h2>
+  <div class="card">
+    <div class="row">
+      <button id="btn-progress">Start export</button>
+      <progress id="progress" value="0" max="100"></progress>
+      <span id="progress-text" class="mono">0%</span>
+    </div>
+    <p>Clock pushed from main every 2s: <b id="clock" class="mono">waiting...</b>
+      <button id="btn-clock" class="secondary">Unsubscribe clock</button></p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

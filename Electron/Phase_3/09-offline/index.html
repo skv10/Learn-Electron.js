@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Exercise 09: Offline</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="offline.css" />
+</head>
+<body>
+  <h1>09 · Offline support</h1>
+  <p class="sub">Break the (fake) server, keep working, watch the outbox drain when it comes back.</p>
+
+  <div class="card">
+    <h2>The fake backend</h2>
+    <div class="row">
+      <button data-mode="up">🟢 Up</button>
+      <button data-mode="down" class="danger">🔴 Down</button>
+      <button data-mode="slow" class="secondary">🐢 Slow (3 s, client timeout 2 s)</button>
+      <span class="muted">now: <b id="server-mode">?</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Three different "online" signals</h2>
+    <table>
+      <tr><th><code>navigator.onLine</code> (page)</th><td id="sig-nav"></td></tr>
+      <tr><th><code>net.isOnline()</code> (main)</th><td id="sig-net"></td></tr>
+      <tr><th>Can we reach <b>our</b> server?</th><td id="sig-server"></td></tr>
+    </table>
+    <p class="muted">The first two only know whether a network adapter is connected. Only the last one matters.</p>
+  </div>
+
+  <div class="layout">
+    <div class="card">
+      <h2>Notes <span id="source" class="tag"></span></h2>
+      <p id="stale" class="warn" hidden></p>
+      <ul id="notes" class="plain"></ul>
+      <div class="row mt">
+        <input id="text" placeholder="Write a note (works offline)…" size="34" />
+        <button id="add">Add</button>
+        <button id="reload" class="secondary">Reload</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Outbox <span class="muted">(waiting to be sent)</span></h2>
+      <ul id="outbox" class="plain"></ul>
+      <p id="retry" class="muted"></p>
+      <div class="row">
+        <button id="sync-now" class="secondary">Retry now</button>
+        <button id="reset" class="secondary">Clear cache + outbox</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>Log</h2>
+    <pre id="out" class="out"></pre>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

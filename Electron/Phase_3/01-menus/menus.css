@@ -1,0 +1,12 @@
+.layout { display: grid; grid-template-columns: 260px 1fr; gap: 12px; align-items: start; }
+.layout.no-sidebar { grid-template-columns: 1fr; }
+textarea { width: 100%; margin-bottom: 8px; resize: vertical; }
+#items li { cursor: context-menu; }
+#items li.starred::before { content: '★ '; color: var(--warn); }
+
+/* View → Theme → Light */
+body.light {
+  --bg: #f4f4f8; --panel: #ffffff; --border: #d5d6e2; --text: #20212c; --muted: #6a6c84;
+  color-scheme: light;
+}
+body.light input, body.light textarea, body.light pre.out { background: #fafafe; }

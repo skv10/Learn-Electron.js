@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Sales report</title>
+  <!-- A page made ONLY for printing: no dark theme, no buttons. -->
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+  <h1 id="title">Report</h1>
+  <p id="meta" class="meta"></p>
+  <div id="summary" class="summary"></div>
+  <table>
+    <thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script src="report.js"></script>
+</body>
+</html>

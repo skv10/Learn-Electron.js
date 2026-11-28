@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>File Viewer</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="viewer.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <button id="btn-open">📂 Open… <kbd>Ctrl+O</kbd></button>
+    <button id="btn-save" class="secondary" disabled>💾 Save <kbd>Ctrl+S</kbd></button>
+    <button id="btn-save-as" class="secondary" disabled>Save as…</button>
+    <span id="status" class="muted"></span>
+  </header>
+
+  <section id="empty" class="empty">
+    <div>
+      <p class="big">📄</p>
+      <p>Open a text file to view and edit it.</p>
+      <p class="muted">The native Windows "Open" dialog is shown by the <b>main process</b>.</p>
+    </div>
+  </section>
+
+  <section id="viewer" class="viewer" hidden>
+    <div class="meta">
+      <span id="file-name" class="name"></span>
+      <span id="dirty" class="warn" hidden>● unsaved</span>
+      <span id="file-meta" class="muted mono"></span>
+    </div>
+    <textarea id="editor" spellcheck="false"></textarea>
+    <div id="file-path" class="muted mono path"></div>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

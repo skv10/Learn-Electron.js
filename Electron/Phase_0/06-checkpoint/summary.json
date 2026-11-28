@@ -1,0 +1,63 @@
+{
+  "folder": "C:\\Learn_electron\\Electron\\Phase_0",
+  "generatedAt": "2026-11-27T10:13:04.158Z",
+  "machine": {
+    "platform": "win32",
+    "user": "samee"
+  },
+  "durationMs": 34,
+  "totals": {
+    "files": 21,
+    "folders": 12,
+    "size": "32.3 KB",
+    "bytes": 33035
+  },
+  "byExtension": {
+    ".js": {
+      "count": 7,
+      "bytes": 17724
+    },
+    ".json": {
+      "count": 5,
+      "bytes": 4589
+    },
+    ".ts": {
+      "count": 3,
+      "bytes": 2200
+    },
+    ".cjs": {
+      "count": 2,
+      "bytes": 894
+    },
+    ".mjs": {
+      "count": 2,
+      "bytes": 1598
+    },
+    ".md": {
+      "count": 2,
+      "bytes": 6030
+    }
+  },
+  "largestFiles": [
+    {
+      "path": "06-checkpoint\\folder-summary.js",
+      "size": "3.8 KB"
+    },
+    {
+      "path": "README.md",
+      "size": "3.4 KB"
+    },
+    {
+      "path": "03-async\\02-rxjs-basics.js",
+      "size": "2.7 KB"
+    },
+    {
+      "path": "01-node-basics\\02-fs.js",
+      "size": "2.6 KB"
+    },
+    {
+      "path": "05-angular-build\\ANGULAR_BUILD_NOTES.md",
+      "size": "2.5 KB"
+    }
+  ]
+}

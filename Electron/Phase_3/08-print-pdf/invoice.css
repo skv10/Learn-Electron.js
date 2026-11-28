@@ -1,0 +1,32 @@
+/* ---------- On screen ---------- */
+.sheet {
+  max-width: 760px;
+  margin: 16px auto;
+  padding: 40px 48px;
+  background: white;
+  color: #1d1d27;
+  border-radius: 4px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+}
+.sheet h2 { color: #1d1d27; margin: 0 0 4px; font-size: 20px; }
+.sheet .brand { color: #3b5bdb; }
+.sheet-head { display: flex; justify-content: space-between; border-bottom: 2px solid #3b5bdb; margin-bottom: 18px; }
+.sheet-head .right { text-align: right; }
+.editable { border-bottom: 1px dashed #aaa; outline: none; }
+
+table.lines { margin: 16px 0; }
+table.lines th, table.lines td { border-bottom: 1px solid #ddd; color: #1d1d27; width: auto; }
+table.lines thead th { background: #3b5bdb; color: white; font-weight: 600; }
+table.lines td:not(:first-child), table.lines th:not(:first-child) { text-align: right; }
+table.lines tfoot td { font-weight: 700; border-top: 2px solid #1d1d27; background: #eef1fd; }
+.note { color: #666; font-style: italic; }
+
+/* ---------- On paper / in the PDF ---------- */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; padding: 0; color: black; }
+  .sheet { box-shadow: none; margin: 0; max-width: none; padding: 0; border-radius: 0; }
+  tr { break-inside: avoid; } /* never split a table row over two pages */
+}
+@page { margin: 15mm; } /* print() uses this; printToPDF's `margins` option overrides it */

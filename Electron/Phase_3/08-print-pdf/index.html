@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Invoice INV-2026-0042</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="invoice.css" />
+</head>
+<body>
+  <!-- Everything with class "no-print" is hidden on paper (see invoice.css) -->
+  <section class="controls no-print">
+    <h1>08 · Printing &amp; PDF</h1>
+    <p class="sub">The white sheet below is a normal HTML page. Print it, or turn it into a PDF. Then make a PDF from a page you never see.</p>
+
+    <div class="card">
+      <h2>Options</h2>
+      <div class="row">
+        <label class="inline">Page <select id="o-page"><option>A4</option><option>Letter</option><option>A3</option></select></label>
+        <label class="inline"><input type="checkbox" id="o-landscape" /> landscape</label>
+        <label class="inline"><input type="checkbox" id="o-bg" checked /> print backgrounds</label>
+        <label class="inline"><input type="checkbox" id="o-hf" checked /> header/footer (PDF only)</label>
+      </div>
+      <div class="row mt">
+        <button id="print">🖨 Print… (system dialog)</button>
+        <button id="pdf">📄 Save this invoice as PDF</button>
+        <button id="printers" class="secondary">List printers</button>
+      </div>
+      <div class="row mt">
+        <input id="rows" type="number" value="120" min="1" max="2000" />
+        <button id="report" class="secondary">📊 PDF report from a HIDDEN window (rows)</button>
+        <button id="open-last" class="secondary" disabled>Open last PDF</button>
+      </div>
+    </div>
+    <pre id="out" class="out"></pre>
+  </section>
+
+  <!-- ===== The printable part ===== -->
+  <article class="sheet">
+    <header class="sheet-head">
+      <div>
+        <h2 class="brand">Learn Electron Ltd.</h2>
+        <p>12 Example Road, Bengaluru</p>
+      </div>
+      <div class="right">
+        <h2>INVOICE</h2>
+        <p>INV-2026-0042<br />28 Nov 2026</p>
+      </div>
+    </header>
+
+    <p><b>Bill to:</b> <span contenteditable="true" class="editable">Your Company Pvt Ltd</span> <span class="no-print muted">(click to edit)</span></p>
+
+    <table class="lines">
+      <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+      <tbody id="lines"></tbody>
+      <tfoot><tr><td colspan="3">Total</td><td id="total"></td></tr></tfoot>
+    </table>
+
+    <p class="note">Thank you for your business. Payment due within 30 days.</p>
+  </article>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
+.layout > .card { margin-bottom: 0; }
+#notes li.pending { color: var(--warn); }
+#notes li.pending::after { content: '  ⏳ not synced yet'; font-size: 12px; }
+#notes, #outbox { max-height: 280px; overflow: auto; }

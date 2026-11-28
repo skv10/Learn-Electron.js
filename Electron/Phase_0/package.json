@@ -1,0 +1,29 @@
+{
+  "name": "phase-0-prerequisites",
+  "version": "1.0.0",
+  "description": "Phase 0 practical exercises: Node.js, npm, modules, async, TypeScript",
+  "private": true,
+  "main": "06-checkpoint/folder-summary.js",
+  "scripts": {
+    "path": "node 01-node-basics/01-path.js",
+    "fs": "node 01-node-basics/02-fs.js",
+    "os": "node 01-node-basics/03-os-process.js",
+    "child": "node 01-node-basics/04-child-process.js",
+    "cjs": "node 02-modules/commonjs/app.cjs",
+    "esm": "node 02-modules/esm/app.mjs",
+    "async": "node 03-async/01-callbacks-promises-async.js",
+    "rxjs": "node 03-async/02-rxjs-basics.js",
+    "build:node": "tsc -p 04-typescript/tsconfig.node.json",
+    "build:browser": "tsc -p 04-typescript/tsconfig.browser.json",
+    "ts": "npm run build:node && npm run build:browser && node 04-typescript/dist-node/node/main.js",
+    "checkpoint": "node 06-checkpoint/folder-summary.js",
+    "all": "npm run path && npm run fs && npm run os && npm run child && npm run cjs && npm run esm && npm run async && npm run rxjs && npm run ts && npm run checkpoint"
+  },
+  "dependencies": {
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

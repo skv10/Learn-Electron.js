@@ -1,0 +1,4 @@
+{
+  "apiBaseUrl": "https://api.example.com",
+  "note": "Loaded at runtime with HttpClient from a relative URL, like most apps load config or i18n files."
+}

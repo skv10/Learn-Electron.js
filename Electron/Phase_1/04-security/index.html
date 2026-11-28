@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Rule 7: Content Security Policy
+       default-src 'self'  -> by default only load from our own files
+       script-src 'self'   -> NO inline <script>, NO onclick="", NO eval(), NO CDN scripts
+       style-src 'self'    -> only our CSS files
+       This turns most XSS bugs into harmless errors. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <title>Security Lab</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <h1>🛡️ Security Lab</h1>
+  <p class="sub">Each button simulates an attack by malicious code running in this page. All of them should be <span class="ok">blocked</span>. Read <code>main.js</code> to see which rule stops each one.</p>
+
+  <h2>Attack 1: use Node.js directly (Rules 1 + contextBridge)</h2>
+  <div class="card">
+    <button id="atk-node" class="danger">Try require('fs') and process</button>
+    <pre class="out" id="out-node"></pre>
+  </div>
+
+  <h2>Attack 2: read files outside the allowed folder (Rule 3)</h2>
+  <div class="card">
+    <div class="row">
+      <button id="read-ok">Read "welcome.txt" (allowed)</button>
+      <button id="atk-traversal" class="danger">Read "../main.js" (path traversal)</button>
+      <button id="atk-abs" class="danger">Read "C:\Windows\win.ini"</button>
+    </div>
+    <pre class="out" id="out-read"></pre>
+  </div>
+
+  <h2>Attack 3: launch something via openExternal (Rule 4)</h2>
+  <div class="card">
+    <div class="row">
+      <button id="link-ok">Open electronjs.org (allowed)</button>
+      <button id="atk-file-url" class="danger">Open file:///C:/Windows/System32/calc.exe</button>
+      <button id="atk-lookalike" class="danger">Open https://github.com.evil.io</button>
+    </div>
+    <pre class="out" id="out-link"></pre>
+  </div>
+
+  <h2>Attack 4: navigate away / open popups (Rule 5)</h2>
+  <div class="card">
+    <div class="row">
+      <a id="atk-nav" href="https://example.com"><button class="danger">Navigate to example.com</button></a>
+      <button id="atk-popup" class="danger">window.open(...)</button>
+    </div>
+    <pre class="out" id="out-nav">Blocked attempts are logged in the terminal.</pre>
+  </div>
+
+  <h2>Attack 5: inject inline script (Rule 7: CSP)</h2>
+  <div class="card">
+    <button id="atk-xss" class="danger">Inject &lt;img onerror="..."&gt; and eval()</button>
+    <pre class="out" id="out-xss"></pre>
+  </div>
+
+  <h2>Attack 6: ask for camera / location (Rule 6)</h2>
+  <div class="card">
+    <button id="atk-perm" class="danger">Request geolocation</button>
+    <pre class="out" id="out-perm"></pre>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

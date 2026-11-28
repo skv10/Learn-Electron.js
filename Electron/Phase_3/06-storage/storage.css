@@ -1,0 +1,15 @@
+.layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; align-items: start; }
+.layout > .card { margin-bottom: 0; }
+#t-list { max-height: 260px; overflow: auto; margin-top: 8px; }
+#t-list li { display: flex; gap: 8px; align-items: center; }
+#t-list li.done span.title { text-decoration: line-through; color: var(--muted); }
+#t-list li .grow { flex: 1; }
+#t-list li button { padding: 2px 8px; }
+.p1 { color: var(--err); } .p2 { color: var(--warn); } .p3 { color: var(--muted); }
+p.mono { word-break: break-all; font-size: 12px; }
+
+body.light {
+  --bg: #f4f4f8; --panel: #ffffff; --border: #d5d6e2; --text: #20212c; --muted: #6a6c84;
+  color-scheme: light;
+}
+body.light input, body.light select, body.light pre.out { background: #fafafe; }

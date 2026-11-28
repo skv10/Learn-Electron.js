@@ -1,0 +1,4 @@
+✅ You read this file through a SAFE IPC handler.
+
+The main process only lets the page read files inside the "safe-files"
+folder, and only by name. The page never sends a full path.

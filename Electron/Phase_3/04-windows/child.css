@@ -1,0 +1,41 @@
+body { padding: 0; }
+.content { padding: 16px 20px; }
+
+/* ---------- The custom title bar ---------- */
+.titlebar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+
+  /* THE key line: dragging this element moves the window.
+     It behaves like the OS title bar (double-click maximises too). */
+  -webkit-app-region: drag;
+}
+.titlebar[hidden] { display: none; }
+.title { font-weight: 600; }
+.grow { flex: 1; }
+
+.controls { display: flex; height: 100%; }
+.controls[hidden] { display: none; }
+.controls button {
+  /* Anything clickable INSIDE a drag region must opt out, or clicks
+     become window drags and never reach the button. */
+  -webkit-app-region: no-drag;
+  height: 100%;
+  width: 46px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 400;
+}
+.controls button:hover { background: var(--border); filter: none; }
+.controls button.close:hover { background: #c42b1c; color: white; }
+.controls button.active { background: var(--border); }
+
+/* Overlay windows: leave room on the right for the NATIVE buttons that
+   Windows draws over the page. env() tells you how much room. */
+body.overlay .titlebar { padding-right: calc(100vw - env(titlebar-area-width, 100vw) - env(titlebar-area-x, 0px)); }

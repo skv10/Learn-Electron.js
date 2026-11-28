@@ -1,0 +1,17 @@
+{
+  // Target: NODE (like the Electron main process + preload)
+  // - CommonJS output
+  // - Node types available (fs, path, process...)
+  // - NO DOM types: using `document` here is a compile error. Good!
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "rootDir": "./src",
+    "outDir": "./dist-node"
+  },
+  "include": ["src/node/**/*.ts", "src/shared/**/*.ts"]
+}

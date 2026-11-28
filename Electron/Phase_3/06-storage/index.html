@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Exercise 06: Storage</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="storage.css" />
+</head>
+<body>
+  <h1>06 · Local storage</h1>
+  <p class="sub">Settings in <b>electron-store</b> (JSON), tasks in <b>SQLite</b>. Both live in the main process. Restart the exercise: everything is still there.</p>
+
+  <div class="layout">
+    <div class="card">
+      <h2>1 · Settings <span class="muted">(electron-store)</span></h2>
+      <table>
+        <tr><th>Theme</th><td>
+          <select id="s-theme"><option>dark</option><option>light</option><option>system</option></select>
+        </td></tr>
+        <tr><th>Font size</th><td><input id="s-fontSize" type="number" /> <span class="muted">schema: 10–24</span></td></tr>
+        <tr><th>Your name</th><td><input id="s-username" /></td></tr>
+        <tr><th>Auto-save</th><td><input id="s-autoSave" type="checkbox" /></td></tr>
+        <tr><th>Launch count</th><td><b id="s-launchCount"></b> <span class="muted">(set by main on every start)</span></td></tr>
+      </table>
+      <div class="row mt">
+        <button id="s-reset" class="secondary">Reset to defaults</button>
+        <button id="s-open" class="secondary">Open settings.json</button>
+      </div>
+      <p class="muted mono" id="s-file"></p>
+    </div>
+
+    <div class="card">
+      <h2>2 · Tasks <span class="muted">(SQLite, better-sqlite3)</span></h2>
+      <div class="row">
+        <input id="t-title" placeholder="New task…" size="28" />
+        <select id="t-priority"><option value="1">P1 high</option><option value="2" selected>P2</option><option value="3">P3 low</option></select>
+        <button id="t-add">Add</button>
+      </div>
+      <div class="row mt">
+        <input id="t-search" placeholder="Search…" size="28" />
+        <span id="t-stats" class="muted"></span>
+      </div>
+      <ul id="t-list" class="plain"></ul>
+      <div class="row mt">
+        <button id="t-bulk-no" class="secondary">+2,000 WITHOUT transaction</button>
+        <button id="t-bulk-yes" class="secondary">+2,000 IN a transaction</button>
+        <button id="t-clear" class="danger">Delete all</button>
+      </div>
+      <p class="muted mono" id="t-file"></p>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>3 · Compare: localStorage <span class="muted">(in the renderer)</span></h2>
+    <p>Page counter in localStorage: <b id="ls-count"></b> <button id="ls-inc" class="secondary">+1</button></p>
+    <p class="muted">
+      Survives restarts too, but: it's per <i>origin</i> (every <code>file://</code> page shares one!), synchronous,
+      strings only, ~5&nbsp;MB, and main can't read it. Fine for UI state; use main-side storage for real data.
+    </p>
+    <button id="where" class="secondary">Where is everything stored?</button>
+  </div>
+
+  <div class="card">
+    <h2>Log</h2>
+    <pre id="out" class="out"></pre>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

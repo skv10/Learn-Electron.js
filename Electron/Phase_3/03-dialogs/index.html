@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Exercise 03: Dialogs</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+</head>
+<body>
+  <h1>03 · Dialogs</h1>
+  <p class="sub">Each button opens a native dialog from the <b>main process</b>. The raw result object appears in the log.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>1 · Open</h2>
+      <div class="row">
+        <button data-open="file">One file</button>
+        <button data-open="images" class="secondary">Images (multi-select)</button>
+        <button data-open="folder" class="secondary">A folder</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>2 · Save</h2>
+      <button id="save">Save as… (CSV/TXT)</button>
+      <p class="muted">The dialog only <i>returns a path</i>. It writes nothing.</p>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>3 · Message boxes</h2>
+    <div class="row">
+      <button data-msg="info" class="secondary">ℹ Info</button>
+      <button data-msg="question" class="secondary">❓ Question (3 buttons)</button>
+      <button data-msg="warning" class="secondary">⚠ Warning + checkbox</button>
+      <button data-msg="error" class="secondary">⛔ Error</button>
+      <button id="error-box" class="danger">showErrorBox()</button>
+      <button id="not-modal" class="secondary">No parent (not modal)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Async vs Sync</h2>
+    <p>Main-process tick: <b id="tick" class="mono">0</b> <span class="muted">(pushed from main every 250 ms)</span></p>
+    <div class="row">
+      <button id="async">showMessageBox (async)</button>
+      <button id="sync" class="danger">showMessageBoxSync (blocks main)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5 · Unsaved changes</h2>
+    <p class="muted">Type something, then close the window with ✕.</p>
+    <textarea id="doc" rows="3" cols="60" placeholder="Type here to make the document dirty…"></textarea>
+    <div class="row mt">
+      <button id="mark-saved" class="secondary">Mark as saved</button>
+      <span id="dirty" class="muted">clean</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Log</h2>
+    <pre id="out" class="out"></pre>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

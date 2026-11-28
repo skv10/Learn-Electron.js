@@ -1,0 +1,18 @@
+.layout { display: grid; grid-template-columns: 320px 1fr; gap: 12px; align-items: start; }
+.layout > .card { margin-bottom: 0; }
+textarea { width: 100%; resize: vertical; }
+#notes li { cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+#notes li.active { background: #33385a; }
+#notes li .muted { font-size: 12px; }
+#paths th { width: 32%; }
+#paths td { word-break: break-all; }
+
+.drop-overlay {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: rgba(122, 162, 247, 0.18);
+  border: 3px dashed var(--accent);
+  font-size: 22px; font-weight: 600;
+  pointer-events: none;
+}
+.drop-overlay[hidden] { display: none; }

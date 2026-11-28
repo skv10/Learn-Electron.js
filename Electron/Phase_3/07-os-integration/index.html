@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- img-src data: lets us show the clipboard image (a data: URL from main) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:" />
+  <title>Exercise 07: OS integration</title>
+  <link rel="stylesheet" href="../shared/styles.css" />
+  <link rel="stylesheet" href="os.css" />
+</head>
+<body>
+  <h1>07 · OS integration</h1>
+  <p class="sub">Things a web page can't do: talk to the OS shell, the clipboard, global hotkeys, other instances of the app.</p>
+
+  <div class="card">
+    <h2>Events from the OS <span class="muted">(second launches, deep links, hotkey, lock/sleep, theme)</span></h2>
+    <pre id="events" class="out"></pre>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>1+2 · Single instance &amp; deep links</h2>
+      <p>Protocol <code id="proto">phase3-demo://</code>: <b id="proto-status">?</b></p>
+      <div class="row">
+        <button id="proto-register">Register</button>
+        <button id="proto-unregister" class="secondary">Unregister</button>
+      </div>
+      <div class="row mt">
+        <input id="note" value="42" size="6" />
+        <button id="proto-test" class="secondary">Open phase3-demo://open?note=…</button>
+      </div>
+      <p class="muted">Also try running <code>npm run os</code> again in another terminal.</p>
+    </div>
+
+    <div class="card">
+      <h2>5 · Global shortcut</h2>
+      <label class="inline"><input type="checkbox" id="hotkey" /> Register <kbd>Ctrl+Alt+K</kbd></label>
+      <p class="muted">Then focus another app and press it: this window jumps to the front.</p>
+      <h2>6 · System</h2>
+      <button id="sysinfo" class="secondary">Idle time, battery, theme, locale</button>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h2>3 · shell</h2>
+    <div class="row">
+      <input id="url" value="https://www.electronjs.org/docs/latest/api/shell" size="46" />
+      <button id="open-url">Open URL</button>
+      <button id="open-bad" class="danger">Try file:// calc.exe</button>
+    </div>
+    <div class="row mt">
+      <button data-file="create" class="secondary">Create temp file</button>
+      <button data-file="open" class="secondary">Open with default app</button>
+      <button data-file="reveal" class="secondary">Show in Explorer</button>
+      <button data-file="trash" class="secondary">Recycle Bin</button>
+      <button id="userdata" class="secondary">Open userData folder</button>
+      <button id="beep" class="secondary">🔔 beep</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4 · Clipboard</h2>
+    <div class="row">
+      <input id="clip-text" value="Copied from Electron" size="28" />
+      <button id="clip-text-btn">Copy as text</button>
+      <button id="clip-html-btn" class="secondary">Copy as text + HTML</button>
+      <button id="clip-shot" class="secondary">Copy window screenshot</button>
+      <button id="clip-read" class="secondary">Read clipboard</button>
+      <button id="clip-clear" class="secondary">Clear</button>
+    </div>
+    <img id="clip-img" alt="" hidden />
+  </div>
+
+  <div class="card">
+    <h2>Log</h2>
+    <pre id="out" class="out"></pre>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
