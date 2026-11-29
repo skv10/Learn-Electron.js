@@ -1,0 +1,1 @@
+Hello from extraResources. I'm a normal file next to app.asar (resources\extra\notes.txt).

@@ -1,0 +1,49 @@
+# =============================================================
+# PHASE 4 CHECKPOINT: packaging the Angular + Electron app
+# Run: npm run dist   → release\angular-desk-setup-1.0.0.exe
+#
+# What's different from the Packaging Lab (../electron-builder.yml):
+#   - The app is BUILT first: `ng build` → dist/phase-4-checkpoint/browser,
+#     `tsc` → dist-electron/. We package those outputs, never src/.
+#   - Angular already writes to dist/, so the installers go to release/.
+#     (Same folder for both = electron-builder would pack its own output.)
+# =============================================================
+appId: com.learnelectron.angulardesk
+copyright: Copyright © 2026 Electron Learner
+
+directories:
+  output: release
+  buildResources: build
+
+# Only the BUILD OUTPUT goes into the app. Not src/, not electron/*.ts,
+# not angular.json, not the .angular cache.
+files:
+  - dist/phase-4-checkpoint/browser/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!**/*.map"   # source maps: useful for debugging, but they expose your TypeScript source
+
+asar: true
+
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+  enableCookieEncryption: true
+
+win:
+  target: [nsis]
+  icon: build/icon.png
+  executableName: AngularDesk
+
+nsis:
+  artifactName: angular-desk-setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Angular Desk
+  runAfterFinish: true

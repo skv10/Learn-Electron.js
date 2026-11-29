@@ -1,0 +1,1 @@
+Hello from INSIDE app.asar. Node's fs can read me; cmd.exe can't find me.

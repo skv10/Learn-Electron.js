@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Test signing certificate (lesson 06). Never commit real certificates either.
+certs/
+# Written by the ASAR test when run in dev mode (npm start)
+src/data/written-at-runtime.txt

@@ -1,0 +1,42 @@
+{
+  "name": "packaging-lab",
+  "productName": "Packaging Lab",
+  "version": "1.0.0",
+  "description": "Phase 4 practical: package, install, sign and auto-update an Electron app",
+  "author": "Electron Learner",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/make-icons.mjs",
+    "pack": "electron-builder --dir",
+    "pack:no-asar": "electron-builder --dir -c.asar=false -c.electronFuses.onlyLoadAppFromAsar=false -c.directories.output=dist/no-asar",
+    "asar:list": "node scripts/inspect-asar.mjs",
+    "tamper-test": "node scripts/tamper-test.mjs",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable",
+    "dist:zip": "electron-builder --win zip",
+    "dist:msi": "electron-builder --win msi",
+    "sign:cert": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-test-cert.ps1",
+    "dist:signed": "node scripts/build-signed.mjs",
+    "verify": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-build.ps1",
+    "update:v1": "electron-builder --win nsis -c.directories.output=dist/update-v1",
+    "update:v2": "electron-builder --win nsis -c.extraMetadata.version=1.0.1 -c.directories.output=dist/update-v2",
+    "update:serve": "node scripts/update-server.mjs dist/update-v2",
+    "checkpoint:dist": "cd checkpoint-angular && npm run dist"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.3.4",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "allowScripts": {
+    "electron-winstaller": false,
+    "better-sqlite3": false
+  }
+}

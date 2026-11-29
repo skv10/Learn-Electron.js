@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>Packaging Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Packaging Lab <span id="version" class="tag"></span> <span id="mode" class="tag"></span></h1>
+    <p class="sub">The same code, run from source and packaged. Watch what changes.</p>
+  </header>
+
+  <section class="card">
+    <h2>1 · Where am I running? <span class="muted">(lessons 01, 04, 05)</span></h2>
+    <table id="info"></table>
+    <div class="row mt">
+      <button class="secondary" data-folder="exe">Open exe folder</button>
+      <button class="secondary" data-folder="resources">Open resources</button>
+      <button class="secondary" data-folder="extra">Open extraResources</button>
+      <button class="secondary" data-folder="userData">Open userData</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · ASAR tests <span class="muted">(lesson 02)</span></h2>
+    <p class="muted">Run these in dev first (all pass), then in the packaged app.</p>
+    <button id="run-asar">Run ASAR tests</button>
+    <table id="asar" class="mt"></table>
+  </section>
+
+  <section class="card">
+    <h2>3 · Native module: better-sqlite3 <span class="muted">(lesson 03)</span></h2>
+    <button id="run-sqlite">Open DB and add a row</button>
+    <pre class="out" id="sqlite"></pre>
+  </section>
+
+  <section class="card">
+    <h2>4 · Auto-update <span class="muted">(lesson 07)</span></h2>
+    <div class="row">
+      <button id="up-check">1. Check</button>
+      <button id="up-download" disabled>2. Download</button>
+      <button id="up-install" disabled>3. Restart &amp; install</button>
+      <progress id="up-progress" max="100" value="0"></progress>
+      <span id="up-status" class="muted">idle</span>
+    </div>
+    <pre class="out" id="up-log"></pre>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

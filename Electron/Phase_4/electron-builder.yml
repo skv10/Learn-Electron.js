@@ -1,0 +1,124 @@
+# =============================================================
+# electron-builder configuration for the Packaging Lab
+# Docs: https://www.electron.build/configuration
+#
+# electron-builder reads this file automatically (it can also live in
+# package.json under "build"). Everything not set here has a default.
+# The npm scripts override single values with  -c.<key>=<value>
+# (for example -c.directories.output=dist/update-v1).
+# =============================================================
+
+# ---------- Identity (lesson 04) ----------
+# appId must be unique and NEVER change after release: Windows uses it for
+# the taskbar, notifications and the uninstall entry; the updater uses it
+# to recognise "the same app". Reverse-domain style is the convention.
+appId: com.learnelectron.packaginglab
+# productName (from package.json) = the display name: window title,
+# Start menu, "Apps & features", and the %APPDATA% folder name.
+# name (from package.json) = the technical name: used in file names.
+copyright: Copyright © 2026 Electron Learner
+
+directories:
+  output: dist          # where installers and win-unpacked\ go
+  buildResources: build # icons, installer images. NOT packed into the app
+
+# ---------- What goes INTO the app (lessons 01, 02) ----------
+# Only these files are packed. Production "dependencies" from
+# package.json are added automatically; devDependencies never are
+# (so electron, electron-builder and @electron/asar stay out).
+files:
+  - src/**/*
+  - package.json
+  - "!**/*.map"
+  # Patterns also filter node_modules. better-sqlite3 ships its C source
+  # code (~10 MB) for people who compile it. We use the prebuilt binary.
+  - "!node_modules/better-sqlite3/{deps,src}/**"
+  # It also ships prebuilt binaries for 8 platforms; Windows needs win32-*.
+  # (Building for macOS/Linux too? Then exclude per platform instead, see
+  # the gotcha in lessons/02-asar.md before trying `win.files`.)
+  - "!node_modules/better-sqlite3/prebuilds/{darwin,linux,linuxmusl}-*.node"
+
+# Pack the files into resources\app.asar (one archive file).
+asar: true
+# ...but also extract these to resources\app.asar.unpacked\, for files
+# that OTHER programs must open (helper .exe, configs for a tool, .dll).
+# Native .node modules are unpacked automatically ("smartUnpack").
+asarUnpack:
+  - src/data/unpacked/**
+
+# Copied as normal files to resources\extra\ (outside the asar).
+# Read them with path.join(process.resourcesPath, 'extra', ...).
+extraResources:
+  - from: extra
+    to: extra
+
+# ---------- Native modules (lesson 03) ----------
+# By default electron-builder recompiles native modules for Electron's
+# ABI with @electron/rebuild. better-sqlite3 13 uses N-API and ships
+# prebuilt binaries that already work in Electron, and recompiling would
+# need Visual Studio C++ tools (not installed here), so turn it off.
+# For an older NAN-based module (ABI-specific), you'd keep this `true`.
+npmRebuild: false
+
+# ---------- Electron fuses (lesson 02, security) ----------
+# Fuses are on/off switches flipped inside the packaged electron.exe.
+# They can't be changed at runtime, so attackers can't re-enable them.
+electronFuses:
+  runAsNode: false                            # ELECTRON_RUN_AS_NODE=1 can't turn your exe into node.exe
+  enableNodeOptionsEnvironmentVariable: false # NODE_OPTIONS can't inject code
+  enableNodeCliInspectArguments: false        # --inspect can't attach a debugger to the installed app
+  onlyLoadAppFromAsar: true                   # ignore a resources\app\ folder someone drops in
+  enableEmbeddedAsarIntegrityValidation: true # refuse to start if app.asar was modified
+  enableCookieEncryption: true                # encrypt the cookie store on disk
+
+# ---------- Windows (lessons 04, 05, 06) ----------
+win:
+  target:
+    - nsis
+  icon: build/icon.png          # converted to .ico automatically (needs ≥ 256×256)
+  executableName: PackagingLab  # PackagingLab.exe instead of "Packaging Lab.exe"
+  legalTrademarks: Packaging Lab is a learning project
+  # Code signing (lesson 06) is configured with environment variables
+  # (CSC_LINK / CSC_KEY_PASSWORD) so certificates never go in this file.
+
+# NSIS = the classic "Setup.exe" installer.
+nsis:
+  artifactName: ${name}-setup-${version}.${ext}
+  oneClick: false                         # show a wizard (true = install instantly, no questions)
+  perMachine: false                       # per-user install: no admin rights needed
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Packaging Lab
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false         # keep %APPDATA%\Packaging Lab when uninstalling
+
+# Single .exe that runs without installing (extracts to a temp folder).
+portable:
+  artifactName: ${name}-portable-${version}.${ext}
+
+# MSI = Windows Installer package, preferred by IT departments
+# (Group Policy / Intune deployment). Built with the WiX toolset.
+msi:
+  artifactName: ${name}-${version}.${ext}
+  oneClick: true
+  perMachine: false
+
+# ---------- Auto-update (lesson 07) ----------
+# Written into resources\app-update.yml. electron-updater reads it.
+# "generic" = any static web server. Others: github, s3, spaces, keygen.
+publish:
+  provider: generic
+  url: http://127.0.0.1:8765/
+
+# ---------- Other platforms (reference only) ----------
+# You can't build these on Windows: a DMG needs macOS (and Apple's tools
+# for signing and notarization); deb/AppImage need Linux (or WSL/Docker).
+# In CI you'd run electron-builder on a matching runner (Phase 6).
+mac:
+  category: public.app-category.developer-tools
+  target: [dmg, zip]    # zip is needed by the macOS auto-updater
+  hardenedRuntime: true # required for notarization
+linux:
+  target: [AppImage, deb]
+  category: Development
