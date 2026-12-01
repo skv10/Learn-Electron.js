@@ -1,0 +1,57 @@
+# =============================================================
+# Packaging from the PHASE 4 checkpoint, unchanged except for the project
+# name (phase-5-checkpoint). Run: npm run dist → release\angular-desk-setup-1.0.0.exe
+#
+# PHASE 5 notes:
+#   - electron-log is in "dependencies", so electron-builder packs it.
+#   - *.test.ts files never reach dist-electron/ (electron/tsconfig.json
+#     excludes them), so the "files" list below can't pick them up.
+#   - enableNodeCliInspectArguments: false (below) also blocks Playwright's
+#     _electron.launch() on the INSTALLED app, because Playwright starts main
+#     with --inspect. So the E2E tests run the unpackaged build (lesson 04).
+#
+# What's different from the Phase 4 Packaging Lab:
+#   - The app is BUILT first: `ng build` → dist/phase-5-checkpoint/browser,
+#     `tsc` → dist-electron/. We package those outputs, never src/.
+#   - Angular already writes to dist/, so the installers go to release/.
+#     (Same folder for both = electron-builder would pack its own output.)
+# =============================================================
+appId: com.learnelectron.angulardesk
+copyright: Copyright © 2026 Electron Learner
+
+directories:
+  output: release
+  buildResources: build
+
+# Only the BUILD OUTPUT goes into the app. Not src/, not electron/*.ts,
+# not angular.json, not the .angular cache.
+files:
+  - dist/phase-5-checkpoint/browser/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!**/*.map"   # source maps: useful for debugging, but they expose your TypeScript source
+
+asar: true
+
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+  enableCookieEncryption: true
+
+win:
+  target: [nsis]
+  icon: build/icon.png
+  executableName: AngularDesk
+
+nsis:
+  artifactName: angular-desk-setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Angular Desk
+  runAfterFinish: true

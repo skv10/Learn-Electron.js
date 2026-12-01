@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Same strict CSP as Phase 1: our own scripts and styles only. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+    <title>Bug Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🐞 Bug Lab</h1>
+      <span id="info" class="muted">Loading app info…</span>
+    </header>
+    <div id="notice" class="notice" hidden></div>
+
+    <main>
+      <!-- ========== Lesson 01 ========== -->
+      <section class="card">
+        <h2>1 · Main-process bugs <span class="tag">lesson 01</span></h2>
+        <p class="muted">Both buttons call <code>main.js</code> over IPC. Both answers are wrong. Find out why with a debugger attached to MAIN.</p>
+        <textarea id="text" spellcheck="false">  Debugging   is twice as hard
+as writing the code in the first place.  </textarea>
+        <div class="row">
+          <button id="count">Count words (BUG 1)</button>
+          <output id="countResult" class="mono"></output>
+        </div>
+        <div class="row">
+          <button id="measure">Measure the bug-lab folder (BUG 2)</button>
+          <output id="measureResult" class="mono"></output>
+        </div>
+      </section>
+
+      <!-- ========== Lesson 02 ========== -->
+      <section class="card">
+        <h2>2 · Renderer bugs <span class="tag">lesson 02</span></h2>
+        <p class="muted">These bugs are in <code>renderer.js</code>. Open DevTools: <kbd>Ctrl+Shift+I</kbd> or View → Toggle Developer Tools.</p>
+        <div class="row">
+          <button id="clockStart">Start clock</button>
+          <button id="clockStop" class="secondary">Stop clock</button>
+          <span>Ticks: <b id="ticks" class="mono">0</b></span>
+          <span class="muted">(should go up by exactly 1 every 0.5 s: BUG 3)</span>
+        </div>
+        <p class="muted">BUG 4: the app info at the top right says "Loading…" forever. Why?</p>
+      </section>
+
+      <!-- ========== Lesson 04 ========== -->
+      <section class="card">
+        <h2>3 · A native dialog <span class="tag">lesson 04</span></h2>
+        <p class="muted">Saves the text above as a JSON report. An E2E test can't click a native dialog, so it replaces <code>dialog.showSaveDialog</code> in main.</p>
+        <div class="row">
+          <button id="export">Export report…</button>
+          <output id="exportResult" class="mono"></output>
+        </div>
+      </section>
+
+      <!-- ========== Lesson 05 ========== -->
+      <section class="card">
+        <h2>4 · Logging <span class="tag">lesson 05</span></h2>
+        <div class="row">
+          <button id="logInfo" class="secondary">log.info from page</button>
+          <button id="logWarn" class="secondary">log.warn from page</button>
+          <button id="logError" class="secondary">log.error from page</button>
+          <button id="throwRenderer" class="danger">Throw in page</button>
+          <button id="throwMain" class="danger">Throw in main</button>
+          <button id="rejectMain" class="danger">Unhandled rejection in main</button>
+          <button id="showLog">Show log ↻</button>
+        </div>
+        <p id="logFile" class="muted mono"></p>
+        <pre id="log" class="log"></pre>
+      </section>
+
+      <!-- ========== Lesson 06 ========== -->
+      <section class="card">
+        <h2>5 · Crashes <span class="tag">lesson 06</span></h2>
+        <p class="muted">Real crashes, not exceptions: the process dies and Crashpad writes a minidump (<code>.dmp</code>).</p>
+        <div class="row">
+          <button id="crashRenderer" class="danger">Crash the page (renderer)</button>
+          <button id="hangRenderer" class="danger">Freeze the page for 30 s</button>
+          <button id="crashMain" class="danger">Crash MAIN (app closes!)</button>
+          <button id="listDumps">List crash dumps ↻</button>
+        </div>
+        <p id="dumpDir" class="muted mono"></p>
+        <ul id="dumps" class="mono"></ul>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

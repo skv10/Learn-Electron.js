@@ -1,0 +1,110 @@
+// =============================================================
+// VS Code debug configurations for Phase 5 (lesson 01 + 02 + checkpoint)
+//
+// Open the Phase_5 FOLDER in VS Code (File → Open Folder… → Phase_5), so
+// ${workspaceFolder} is Phase_5. Then: Run and Debug (Ctrl+Shift+D), pick
+// a configuration at the top, press F5.
+//
+// "type": "node"   → VS Code's JavaScript debugger talks to MAIN
+//                     (it adds --inspect for you, like `npm run debug`)
+// "type": "chrome" → attaches to a RENDERER through
+//                     --remote-debugging-port (Chromium's own debug port)
+// =============================================================
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ---------- Bug Lab ----------
+    {
+      "name": "Bug Lab: main",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron",
+      "windows": { "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron.cmd" },
+      // --remote-debugging-port lets "Bug Lab: renderer" attach to the page too.
+      "args": [".", "--remote-debugging-port=9223"],
+      "outputCapture": "std",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Bug Lab: renderer",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9223,
+      "webRoot": "${workspaceFolder}/bug-lab",
+      "timeout": 30000
+    },
+    {
+      // Already running `npm run debug` (or debug:brk) in a terminal? Attach to it.
+      "name": "Attach to main on port 9229",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      // Open a test file (tests/unit/*.test.mjs), set a breakpoint, F5.
+      "name": "Debug the current unit test file",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeArgs": ["--test"],
+      "program": "${file}",
+      "skipFiles": ["<node_internals>/**"]
+    },
+
+    // ---------- Checkpoint: Angular Desk (TypeScript, source maps) ----------
+    {
+      // Build first: cd checkpoint-angular; npm run build
+      // Breakpoints go in electron/*.ts. "outFiles" + the .map files that
+      // tsc writes (sourceMap: true) map them to dist-electron/*.js.
+      "name": "Desk: main (production build)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/checkpoint-angular",
+      "runtimeExecutable": "${workspaceFolder}/checkpoint-angular/node_modules/.bin/electron",
+      "windows": { "runtimeExecutable": "${workspaceFolder}/checkpoint-angular/node_modules/.bin/electron.cmd" },
+      "args": [".", "--remote-debugging-port=9224"],
+      "outFiles": ["${workspaceFolder}/checkpoint-angular/dist-electron/**/*.js"],
+      "sourceMaps": true,
+      "outputCapture": "std",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      // Needs the dev server: cd checkpoint-angular; npm run serve
+      // Dev mode has source maps for Angular, so renderer breakpoints work in src/**/*.ts.
+      "name": "Desk: main (dev server)",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/checkpoint-angular",
+      "runtimeExecutable": "${workspaceFolder}/checkpoint-angular/node_modules/.bin/electron",
+      "windows": { "runtimeExecutable": "${workspaceFolder}/checkpoint-angular/node_modules/.bin/electron.cmd" },
+      "args": [".", "--dev", "--remote-debugging-port=9224"],
+      "outFiles": ["${workspaceFolder}/checkpoint-angular/dist-electron/**/*.js"],
+      "sourceMaps": true,
+      "outputCapture": "std",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Desk: renderer (Angular)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9224,
+      "webRoot": "${workspaceFolder}/checkpoint-angular",
+      "timeout": 30000
+    }
+  ],
+  "compounds": [
+    {
+      // Both debuggers at once: breakpoints in main.js AND renderer.js.
+      "name": "Bug Lab: main + renderer",
+      "configurations": ["Bug Lab: main", "Bug Lab: renderer"],
+      "stopAll": true
+    },
+    {
+      "name": "Desk: main + renderer (dev server)",
+      "configurations": ["Desk: main (dev server)", "Desk: renderer (Angular)"],
+      "stopAll": true
+    }
+  ]
+}

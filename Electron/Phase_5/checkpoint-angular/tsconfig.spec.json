@@ -1,0 +1,8 @@
+/* PHASE 5: TypeScript config for the unit tests (`ng test`, Vitest + jsdom). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vitest/globals"]
+  },
+  "include": ["src/**/*.spec.ts", "src/**/*.d.ts", "src/testing/**/*.ts"]
+}

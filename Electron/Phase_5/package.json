@@ -1,0 +1,31 @@
+{
+  "name": "bug-lab",
+  "productName": "Bug Lab",
+  "version": "1.0.0",
+  "description": "Phase 5 practical: debugging, testing, logging and crash reporting in Electron",
+  "author": "Electron Learner",
+  "license": "MIT",
+  "private": true,
+  "main": "bug-lab/main.js",
+  "scripts": {
+    "start": "electron .",
+    "debug": "electron --inspect=9229 .",
+    "debug:brk": "electron --inspect-brk=9229 .",
+    "debug:renderer": "electron --remote-debugging-port=9223 .",
+    "inspect-demo": "node scripts/inspect-demo.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/**/*.e2e.mjs\"",
+    "test:all": "node --test --test-concurrency=1 \"tests/unit/**/*.test.mjs\" \"tests/e2e/**/*.e2e.mjs\"",
+    "logs": "node scripts/show-logs.mjs",
+    "crashes": "node scripts/list-crashes.mjs",
+    "checkpoint:test": "cd checkpoint-angular && npm test",
+    "checkpoint:e2e": "cd checkpoint-angular && npm run e2e"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.4"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "playwright-core": "^1.65.1"
+  }
+}
