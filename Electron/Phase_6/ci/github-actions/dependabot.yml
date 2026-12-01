@@ -1,0 +1,31 @@
+# =============================================================
+# PHASE 6 · Dependabot: pull requests that keep dependencies up to date
+#
+# ⚠ TEMPLATE. GitHub reads it only from <repo root>/.github/dependabot.yml.
+#   Dependabot itself is free; each PR it opens runs your CI workflow.
+#
+# Why (lesson 05): every Electron major brings Chromium security fixes, and
+# only the latest 3 majors get them. A weekly PR that bumps Electron and
+# runs all your tests turns "we're 6 versions behind" into a routine review.
+# =============================================================
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /Electron/Phase_6/checkpoint-angular # where package.json is
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Angular packages must move together: one PR for all of them.
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', '@schematics/*']
+      # Test tooling rarely breaks the app: batch it.
+      test-tools:
+        patterns: ['vitest', 'jsdom', 'playwright-core']
+    # Electron gets its OWN pull request (not grouped), so a major upgrade is
+    # reviewed and tested on its own: lesson 05's checklist.
+
+  - package-ecosystem: github-actions # also keeps actions/checkout@v4 & co. current
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,49 @@
+:root {
+  --bg: #1e1e2e;
+  --card: #262637;
+  --text: #cdd6f4;
+  --muted: #9399b2;
+  --border: #3b3b52;
+  --accent: #89b4fa;
+  --danger: #f38ba8;
+  --warn: #f9e2af;
+  --ok: #a6e3a1;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 20px 4px; }
+h1 { margin: 0; font-size: 20px; }
+h2 { margin: 0 0 6px; font-size: 15px; }
+main { padding: 8px 20px 20px; display: grid; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.muted { color: var(--muted); margin: 4px 0; }
+.mono, code, kbd, pre { font-family: Consolas, "Cascadia Code", monospace; font-size: 12.5px; }
+.tag { font-weight: normal; font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 10px; padding: 0 7px; margin-left: 6px; }
+kbd { border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+textarea { width: 100%; min-height: 64px; background: #181825; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: 13px/1.5 Consolas, monospace; }
+button { background: var(--accent); color: #11111b; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+button.secondary { background: #45475a; color: var(--text); }
+button.danger { background: var(--danger); }
+button:hover { filter: brightness(1.1); }
+output { color: var(--warn); }
+.log { background: #11111b; border: 1px solid var(--border); border-radius: 6px; padding: 8px; max-height: 220px; overflow: auto; white-space: pre-wrap; margin: 6px 0 0; }
+ul { margin: 6px 0 0; padding-left: 18px; }
+.notice { margin: 4px 20px 0; padding: 8px 12px; border-radius: 6px; color: #11111b; }
+.notice.error { background: var(--danger); }
+.notice.warn { background: var(--warn); }
+.notice.info { background: var(--ok); }
+
+/* ---- Phase 6 additions ---- */
+table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 12.5px; }
+th, td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; background: #181825; border-radius: 4px; overflow: hidden; flex: 1; min-width: 160px; }
+.bar > div { height: 100%; width: 0; background: var(--accent); }
+canvas { width: 100%; height: 110px; background: #11111b; border: 1px solid var(--border); border-radius: 6px; display: block; margin-top: 6px; }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 4px solid #45475a; border-top-color: var(--ok); }
+.bad { color: var(--danger); } .good { color: var(--ok); } .meh { color: var(--warn); }
+input[type='number'] { width: 120px; background: #181825; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font: inherit; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

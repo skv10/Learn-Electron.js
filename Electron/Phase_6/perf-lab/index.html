@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- worker-src 'self': the Web Worker in lesson 02 is a file next to this page. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'" />
+    <title>Perf Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>⚡ Perf Lab</h1>
+      <span class="row">
+        <span class="muted">page animation (JS):</span>
+        <span id="spinner" class="spinner" title="Turned by requestAnimationFrame. It stops when the PAGE's thread is blocked."></span>
+      </span>
+    </header>
+
+    <main>
+      <!-- ========== Lesson 01 ========== -->
+      <section class="card">
+        <h2>1 · Startup <span class="tag">lesson 01</span></h2>
+        <p class="muted">Milliseconds since the process started. Compare <code>npm start</code> with <code>npm run start:slow</code>, or run <code>npm run measure-startup</code>.</p>
+        <table>
+          <thead><tr><th>Mark</th><th class="num">ms</th><th class="num">+ms</th></tr></thead>
+          <tbody id="marks"></tbody>
+        </table>
+        <div class="row">
+          <button id="useHeavy" class="secondary">Use the heavy module (lazy require)</button>
+          <output id="heavyResult" class="mono"></output>
+        </div>
+      </section>
+
+      <!-- ========== Lesson 02 ========== -->
+      <section class="card">
+        <h2>2 · Keep main responsive <span class="tag">lesson 02</span></h2>
+        <p class="muted">The same job (count the primes below N) in 6 places. The graph shows how long MAIN takes to answer a ping sent every 50 ms. Watch it, the spinner, and try dragging the window while a job runs.</p>
+        <div class="row">
+          <label>N = <input id="limit" type="number" value="8000000" min="1000" step="1000000" /></label>
+          <button data-mode="main-sync" class="danger">main: sync ❌</button>
+          <button data-mode="main-chunked" class="secondary">main: chunked 🟡</button>
+          <button data-mode="worker-thread">worker thread ✅</button>
+          <button data-mode="utility-process">utilityProcess ✅</button>
+          <button data-mode="web-worker">page: Web Worker ✅</button>
+          <button data-mode="renderer-sync" class="danger">page: sync ❌</button>
+        </div>
+        <div class="row"><span id="jobLabel" class="muted mono">idle</span><div class="bar"><div id="jobBar"></div></div></div>
+        <canvas id="latency" width="1000" height="110"></canvas>
+        <p class="muted mono">ping now: <b id="pingNow">–</b> ms · worst in the last 10 s: <b id="pingMax">–</b> ms</p>
+        <table>
+          <thead><tr><th>Where</th><th class="num">primes</th><th class="num">job ms</th><th class="num">worst main ping ms</th><th class="num">worst page frame ms</th></tr></thead>
+          <tbody id="jobs"></tbody>
+        </table>
+      </section>
+
+      <!-- ========== Lesson 03 ========== -->
+      <section class="card">
+        <h2>3 · Windows &amp; listeners <span class="tag">lesson 03</span></h2>
+        <p class="muted">Each click opens 10 small windows and closes them again. Same windows, two ways of writing the code.</p>
+        <div class="row">
+          <button id="cycleLeaky" class="danger">Open + close 10 (leaky) ❌</button>
+          <button id="cycleClean">Open + close 10 (clean) ✅</button>
+          <button id="refreshStats" class="secondary">Refresh ↻</button>
+          <button id="gc" class="secondary">Force GC</button>
+          <output id="gcResult" class="mono"></output>
+        </div>
+        <table>
+          <tbody id="windowStats"></tbody>
+        </table>
+      </section>
+
+      <!-- ========== Metrics ========== -->
+      <section class="card">
+        <h2>4 · Processes right now <span class="tag">app.getAppMetrics()</span></h2>
+        <table>
+          <thead><tr><th>type</th><th>name</th><th class="num">pid</th><th class="num">CPU %</th><th class="num">memory MB</th></tr></thead>
+          <tbody id="metrics"><tr><td colspan="5" class="muted">starts after the page has loaded (deferred work, lesson 01)</td></tr></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="jobs/primes.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

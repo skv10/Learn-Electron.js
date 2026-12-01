@@ -1,0 +1,128 @@
+# =============================================================
+# PHASE 6 · GitHub Actions: test and build Angular Desk on 3 operating systems
+#
+# ⚠ This is a TEMPLATE. It does nothing where it is. GitHub only runs
+#   workflows from <repo root>/.github/workflows/. To use it you would:
+#     1. copy it to .github/workflows/build.yml at the root of your repo
+#     2. push to GitHub
+#   Running it uses GitHub Actions minutes. Public repos are free; private
+#   repos have a monthly free quota, and macOS runners use it up several
+#   times faster than Linux. Check GitHub's current pricing first.
+#   (Lesson 04 explains every line. `npm run ci:local` runs the same steps on
+#   your machine, offline, without GitHub.)
+#
+# What it does, on every push and pull request:
+#   windows / macos / ubuntu, in parallel:
+#     npm ci → unit tests → main tests → E2E tests → installer → upload it
+# =============================================================
+name: Build Angular Desk
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*'] # a tag like v1.2.0 also builds (the place to add a release step)
+  pull_request:
+  workflow_dispatch: # a "Run workflow" button in the Actions tab
+
+# Only one run per branch at a time: a new push cancels the old run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read # the least it needs. Publishing a release needs `contents: write`.
+
+defaults:
+  run:
+    # The app lives in a sub-folder of this learning repo. In a normal
+    # project (app at the repo root) delete this.
+    working-directory: Electron/Phase_6/checkpoint-angular
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false # one OS failing shouldn't hide the results of the others
+      matrix:
+        # electron-builder can only build a platform's installer ON that
+        # platform (in practice): .exe on Windows, .dmg on macOS (it needs
+        # Apple's tools, and signing/notarizing needs a Mac), AppImage on Linux.
+        # That's why there are 3 runners, and why macOS needs a macOS runner.
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26 # the same major you develop with
+          cache: npm # caches ~/.npm, keyed on the lockfile below
+          cache-dependency-path: Electron/Phase_6/checkpoint-angular/package-lock.json
+
+      # Electron's binary (~110–160 MB) and electron-builder's tools (NSIS…)
+      # are downloaded into their own caches. Keep them between runs.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/electron
+            ~/.cache/electron-builder
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: electron-${{ runner.os }}-${{ hashFiles('Electron/Phase_6/checkpoint-angular/package-lock.json') }}
+
+      # `npm ci`, never `npm install`, in CI: exactly the lockfile, fails if
+      # package.json and package-lock.json disagree, starts from no node_modules.
+      - run: npm ci
+
+      - name: Unit tests (Angular)
+        run: npm test
+      - name: Unit tests (main process)
+        run: npm run test:main
+
+      # E2E needs a screen. Windows and macOS runners have one; Linux runners
+      # don't, so xvfb-run gives Electron a virtual display there.
+      - name: E2E tests
+        if: runner.os != 'Linux'
+        run: npm run e2e
+      - name: E2E tests (Linux, virtual display)
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npm run e2e
+
+      # The installer for THIS runner's OS. --publish never: build only,
+      # upload nothing anywhere (publishing is a separate, deliberate step).
+      - name: Build the installer
+        run: npm run dist:ci
+        env:
+          # No signing certificate in this template, so tell electron-builder
+          # not to look for one (on macOS it would try the keychain).
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+          # Real signing (lesson 04 / Phase 4 lesson 06): certificates come
+          # from encrypted repository SECRETS, never from the repo itself.
+          # CSC_LINK: ${{ secrets.WIN_CSC_LINK }}             # base64 .pfx (Windows) / .p12 (macOS)
+          # CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          # APPLE_ID: ${{ secrets.APPLE_ID }}                 # macOS notarization
+          # APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+      # The build result, downloadable from the run's page for 14 days.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angular-desk-${{ runner.os }}
+          path: |
+            Electron/Phase_6/checkpoint-angular/release/*.exe
+            Electron/Phase_6/checkpoint-angular/release/*.dmg
+            Electron/Phase_6/checkpoint-angular/release/*.AppImage
+            Electron/Phase_6/checkpoint-angular/release/latest*.yml
+          if-no-files-found: error
+          retention-days: 14
+
+      # When a test fails, the screenshots tell you what the window looked like.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-${{ runner.os }}
+          path: Electron/Phase_6/checkpoint-angular/test-results/

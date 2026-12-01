@@ -1,0 +1,27 @@
+{
+  "name": "perf-lab",
+  "productName": "Perf Lab",
+  "version": "1.0.0",
+  "description": "Phase 6 practical: startup time, keeping main responsive, memory leaks, CI and Electron upgrades",
+  "author": "Electron Learner",
+  "license": "MIT",
+  "private": true,
+  "main": "perf-lab/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:slow": "electron . --slow-start",
+    "start:gc": "electron --js-flags=--expose-gc .",
+    "measure-startup": "node scripts/measure-startup.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/**/*.e2e.mjs\"",
+    "test:all": "node --test --test-concurrency=1 \"tests/unit/**/*.test.mjs\" \"tests/e2e/**/*.e2e.mjs\"",
+    "electron:versions": "node scripts/electron-versions.mjs",
+    "ci:local": "node scripts/ci-local.mjs",
+    "checkpoint:test": "cd checkpoint-angular && npm run test:all",
+    "try-electron": "node scripts/try-electron.mjs"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "playwright-core": "^1.65.1"
+  }
+}

@@ -1,0 +1,26 @@
+// =============================================================
+// tsconfig for the ELECTRON side (main + preload). Targets Node, not
+// the browser. Angular has its own tsconfig.app.json for src/.
+// This is the "two tsconfigs" lesson from Phase 0, exercise 9.
+// =============================================================
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    // nodenext + no "type": "module" in package.json => output is CommonJS.
+    // Electron's main can be ESM, but a sandboxed PRELOAD must be CommonJS,
+    // so we keep everything CommonJS for simplicity.
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": ".",
+    "outDir": "../dist-electron",
+    "types": ["node"],
+    "strict": true,
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true
+  },
+  "include": ["./**/*.ts"],
+  // PHASE 5: tests are run by Vitest (vitest.main.config.mts), never compiled
+  // into dist-electron/ (which would put them in the installer).
+  "exclude": ["./**/*.test.ts"]
+}
